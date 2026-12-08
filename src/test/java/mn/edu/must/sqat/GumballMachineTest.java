@@ -129,6 +129,16 @@ class GumballMachineTest {
         assertMachine(machine, IDLE, 2, 0);
     }
 
+    @Test
+    void sellingLastGumballClearsCoin() {
+        GumballMachine machine = new GumballMachine(1);
+
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.turnCrank());
+        assertMachine(machine, SOLD_OUT, 0, 1);
+        assertFalse(machine.hasCoin(), "selling the last gumball must clear the coin");
+    }
+
     private static GumballMachine machineWithCoin(int gumballs) {
         GumballMachine machine = new GumballMachine(gumballs);
         assertTrue(machine.insertCoin());

@@ -82,3 +82,9 @@ stateDiagram-v2
 [`checker-bug.txt`](results/checker-bug.txt)-д **4095 дарааллаас 196** нь инвариант зөрчсөн. Checker бүх дарааллаа шалгаж дуусаад `0` зөрчил хүлээсэн assertion дээр унасан.
 
 Хамгийн богино сөрөг жишээнд машин **1 бохьтой** эхлээд `insertCoin → turnCrank` үйлдлүүдийг хийнэ. `turnCrank()` сүүлийн бохийг олгосны дараа `state == SOLD_OUT`, `gumballs == 0`, `dispensed == 1` боловч `hasCoin == true` хэвээр байжээ. Ингэснээр `hasCoin == true` байх нь `state == READY` байхтай эквивалент гэсэн **I3** зөрчигдөнө. B-ийн `turnCrankMovesReadyToSoldOutAfterLastGumball` тест ижил үйлдлийг хийсэн боловч зөвхөн буцаах утга, төлөв, нөөц, олгосон тоог шалгасан тул ногоон гарсан.
+
+## D. Регресс тест ба засвар
+
+### D1. Засварын өмнөх улаан тест
+
+`sellingLastGumballClearsCoin` тест нэг бохьтой машинд `insertCoin → turnCrank` дарааллыг ажиллуулж `SOLD_OUT` төлөв, 0 үлдэгдэл, 1 олгосон бохь, `hasCoin == false` нөхцөлийг шалгасан. [Засварын өмнөх гаралт](results/mvn-test-regression-red.txt)-д **16 тестээс 1 нь унасан**. Шинэ тестийн `assertFalse(machine.hasCoin())` нь `false` хүлээсэн ч `true` утга авсан.
