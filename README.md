@@ -52,3 +52,25 @@ stateDiagram-v2
 | I1 | `gumballs >= 0` |
 | I2 | `state == SOLD_OUT` байх нь `gumballs == 0` байхтай эквивалент. |
 | I3 | `hasCoin == true` байх нь `state == READY` байхтай эквивалент. |
+
+## B. Шилжилтийн 100% хамралттай тест
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | JUnit тест |
+| --- | --- | --- | --- | --- | --- |
+| Э1 | Эхлэл | `new GumballMachine(n)` | `n > 0` | `IDLE` | `startsIdleWithPositiveStock` |
+| Э2 | Эхлэл | `new GumballMachine(n)` | `n == 0` | `SOLD_OUT` | `startsSoldOutWithZeroStock` |
+| 1 | `IDLE` | `insertCoin` | — | `READY` | `insertCoinMovesIdleToReady` |
+| 2 | `IDLE` | `ejectCoin` | — | `IDLE` | `ejectCoinIsIgnoredInIdle` |
+| 3 | `IDLE` | `turnCrank` | — | `IDLE` | `turnCrankIsIgnoredInIdle` |
+| 4 | `IDLE` | `refill(n)` | `n > 0` | `IDLE` | `positiveRefillIncreasesStockInIdle` |
+| 5 | `READY` | `insertCoin` | — | `READY` | `insertCoinRejectsExtraCoinInReady` |
+| 6 | `READY` | `ejectCoin` | — | `IDLE` | `ejectCoinMovesReadyToIdle` |
+| 7 | `READY` | `turnCrank` | `gumballs > 1` | `IDLE` | `turnCrankMovesReadyToIdleWhenStockRemains` |
+| 8 | `READY` | `turnCrank` | `gumballs == 1` | `SOLD_OUT` | `turnCrankMovesReadyToSoldOutAfterLastGumball` |
+| 9 | `READY` | `refill(n)` | `n > 0` | `READY` | `positiveRefillIncreasesStockInReady` |
+| 10 | `SOLD_OUT` | `insertCoin` | — | `SOLD_OUT` | `insertCoinReturnsCoinInSoldOut` |
+| 11 | `SOLD_OUT` | `ejectCoin` | — | `SOLD_OUT` | `ejectCoinIsIgnoredInSoldOut` |
+| 12 | `SOLD_OUT` | `turnCrank` | — | `SOLD_OUT` | `turnCrankIsIgnoredInSoldOut` |
+| 13 | `SOLD_OUT` | `refill(n)` | `n > 0` | `IDLE` | `positiveRefillMovesSoldOutToIdle` |
+
+[`mvn clean test`-ийн гаралт](results/mvn-test-B.txt) дээр **15 тест ажиллаж, 0 тест унасан, 0 алдаа гарсан, 0 тест алгассан**. Эхлэлийн хоёр нөхцөл болон 13 шилжилтийн сонгосон оролт бүрд очих төлөв, нөөц, олгосон бохины тоо ба үйлдлийн буцаах утга хүлээлттэй таарсан. `hasCoin` талбарын утга болон өөр үйлдлийн дарааллуудын инвариантууд эдгээр assert-ын хамрах хүрээнээс гадуур үлдсэн.
